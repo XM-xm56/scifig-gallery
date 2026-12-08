@@ -87,26 +87,29 @@ export function GalleryClient({
     }
   }, []);
 
-  // Hydrate full fresh catalog via /api/figures (no-store so rejected figures never return)
+  // Hydrate full fresh catalog via /api/figures (ETag-validated: 304 instant cache hit unless catalog.json changed)
   useEffect(() => {
     if (dataMode !== "local_seed") {
       return;
     }
     let cancelled = false;
-    fetch("/api/figures", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((payload: { figures?: FigureItem[] } | null) => {
-        const rows = payload?.figures;
-        if (!cancelled && Array.isArray(rows) && rows.length > 0) {
-          setFigures(rows);
-          setFullCatalogReady(true);
-        }
-      })
-      .catch((err) => {
-        console.error("[SciFig] Failed to hydrate full catalog:", err);
-      });
+    const timer = window.setTimeout(() => {
+      fetch("/api/figures", { cache: "no-cache" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((payload: { figures?: FigureItem[] } | null) => {
+          const rows = payload?.figures;
+          if (!cancelled && Array.isArray(rows) && rows.length > 0) {
+            setFigures(rows);
+            setFullCatalogReady(true);
+          }
+        })
+        .catch((err) => {
+          console.error("[SciFig] Failed to hydrate full catalog:", err);
+        });
+    }, 180);
     return () => {
       cancelled = true;
+      window.clearTimeout(timer);
     };
   }, [dataMode]);
 
@@ -247,7 +250,7 @@ export function GalleryClient({
     filters.colorFamily === "all";
 
   const directory = useMemo<DirectoryColumnsData>(() => {
-    if (!fullCatalogReady && isDefaultUnfiltered) {
+    if (!fullCatalogReady) {
       return initialDirectory;
     }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Bookmark, Check, Copy, ExternalLink, FileDown, Loader2, Maximize2, Trash2, Wand2 } from "lucide-react";
 import { type FigureItem } from "@/lib/types";
@@ -43,42 +43,8 @@ export function FigureCard({
   const { locale } = useLocale();
   const isEn = locale === "en";
   const [exportingKind, setExportingKind] = useState<"visio" | "ppt" | null>(null);
-  const [revealed, setRevealed] = useState(false);
   const [hovered3d, setHovered3d] = useState(false);
   const cardRef = useRef<HTMLElement | null>(null);
-  const revealDelayClearedRef = useRef(false);
-
-  useEffect(() => {
-    const el = cardRef.current;
-    if (!el) return;
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setRevealed(true);
-      return;
-    }
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 60) {
-      // Stagger first-paint cards slightly for a crisp dynamic cascade
-      const timer = setTimeout(
-        () => setRevealed(true),
-        Math.min(360, (revealIndex % 9) * 38)
-      );
-      return () => clearTimeout(timer);
-    }
-    const obs = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setRevealed(true);
-          obs.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -30px 0px", threshold: 0.04 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [revealIndex]);
 
   const handlePointerMove3d = (e: React.MouseEvent<HTMLElement>) => {
     const el = cardRef.current;
@@ -88,10 +54,6 @@ export function FigureCard({
     const py = (e.clientY - rect.top) / Math.max(1, rect.height);
     const ry = (px - 0.5) * 9.5;
     const rx = (0.5 - py) * 7.5;
-    if (!revealDelayClearedRef.current) {
-      el.style.transitionDelay = "0ms";
-      revealDelayClearedRef.current = true;
-    }
     el.classList.add("is-tilting");
     el.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
     el.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
@@ -186,16 +148,11 @@ export function FigureCard({
         onMouseMove={handlePointerMove3d}
         onMouseLeave={handlePointerLeave3d}
         style={{
-          transitionDelay: revealed && !revealDelayClearedRef.current
-            ? `${(revealIndex % 4) * 48}ms`
-            : "0ms",
           boxShadow: hovered3d
             ? "0 28px 54px -18px rgba(15, 23, 42, 0.26), 0 8px 18px -8px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1)"
             : undefined,
         }}
-        className={`card-3d-reveal ${
-          revealed ? "is-visible" : ""
-        } group relative cursor-pointer rounded-2xl overflow-hidden flex flex-col`}
+        className="card-3d-reveal is-visible group relative cursor-pointer rounded-2xl overflow-hidden flex flex-col"
       >
         {/* Dynamic Specular 3D Glass Glare Following Cursor */}
         <div

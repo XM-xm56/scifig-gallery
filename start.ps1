@@ -30,12 +30,22 @@ if ($Dev) {
     $env:PORT = "$Port"
     & npm run dev
 } else {
-    if (-not (Test-Path (Join-Path $Root "web\.next\BUILD_ID"))) {
-        Write-Host "[1/2] 首次启动，正在生成生产构建包..." -ForegroundColor Yellow
+    $needsBuildMarker = Join-Path $Root ".scifig-needs-build"
+    $missingBuild = -not (Test-Path (Join-Path $Root "web\.next\BUILD_ID"))
+    $hasUpdateMarker = Test-Path $needsBuildMarker
+    if ($missingBuild -or $hasUpdateMarker) {
+        if ($hasUpdateMarker) {
+            Write-Host "[1/2] 检测到新版本更新，正在自动重新构建生产包..." -ForegroundColor Yellow
+        } else {
+            Write-Host "[1/2] 首次启动，正在生成生产构建包..." -ForegroundColor Yellow
+        }
         & npm run build
         if ($LASTEXITCODE -ne 0) {
             Write-Host "[错误] 构建失败，请检查上方报错信息。" -ForegroundColor Red
             exit 1
+        }
+        if ($hasUpdateMarker) {
+            Remove-Item -LiteralPath $needsBuildMarker -Force -ErrorAction SilentlyContinue
         }
     }
     Write-Host "[2/2] 启动本地高速服务，浏览器即将自动打开 $url ..." -ForegroundColor Green

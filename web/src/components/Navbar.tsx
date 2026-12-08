@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Bookmark, Globe, Layers, ShieldCheck, Terminal, Wand2 } from "lucide-react";
 import { useMoodboard } from "@/lib/moodboard-store";
 import { useLocale } from "@/lib/i18n";
+import { GitHubButtons } from "@/components/GitHubButtons";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -83,6 +84,8 @@ export function Navbar() {
               );
             })}
           </nav>
+
+          <GitHubButtons />
 
           {/* Segmented Chinese / English Language Switcher */}
           <div

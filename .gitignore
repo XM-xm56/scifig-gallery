@@ -29,6 +29,8 @@ pipeline/.env.*
 exports/
 dist/
 scifig-seed-images.zip
+.scifig-needs-build
+.scifig-update-state.json
 pipeline/.cache/
 pipeline/output/
 *.tar.gz
