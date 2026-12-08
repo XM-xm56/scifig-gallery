@@ -1,0 +1,338 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#eeede9] text-[#262729] antialiased selection:bg-[#383a3f] selection:text-[#faf9f7];
+    background-image:
+      radial-gradient(ellipse 90% 55% at 50% -12%, rgba(255, 254, 250, 0.92), transparent 65%),
+      radial-gradient(ellipse 75% 48% at 12% 18%, rgba(220, 217, 210, 0.42), transparent 62%),
+      radial-gradient(ellipse 75% 48% at 88% 82%, rgba(214, 211, 204, 0.36), transparent 64%);
+    background-attachment: fixed;
+  }
+}
+
+/* =========================================================
+ * Unified Low-Saturation 3D Warm Museum Stone Materials
+ * ========================================================= */
+.spatial-glass-card {
+  background: linear-gradient(
+    160deg,
+    rgba(253, 252, 249, 0.92) 0%,
+    rgba(246, 244, 240, 0.85) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 22px 44px -26px rgba(34, 32, 28, 0.16),
+    0 6px 16px -8px rgba(34, 32, 28, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -2px 0 rgba(120, 116, 108, 0.09);
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s ease,
+    border-color 0.25s ease;
+}
+
+.spatial-glass-card-hover:hover {
+  transform: perspective(1100px) translate3d(0, -4px, 14px);
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 28px 54px -24px rgba(34, 32, 28, 0.2),
+    0 10px 22px -10px rgba(34, 32, 28, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(120, 116, 108, 0.13);
+}
+
+/* Soft Warm-Stone 3D Sculptural Hero & Section Stage */
+.spatial-dark-stage {
+  background: linear-gradient(
+    148deg,
+    rgba(253, 252, 250, 0.95) 0%,
+    rgba(244, 242, 237, 0.9) 54%,
+    rgba(238, 236, 230, 0.92) 100%
+  );
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 24px 52px -26px rgba(34, 32, 28, 0.18),
+    0 8px 20px -10px rgba(34, 32, 28, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(120, 116, 108, 0.11);
+}
+
+/* Recessed 3D Architectural Gallery Alcove */
+.spatial-recessed-stage {
+  background: linear-gradient(
+    180deg,
+    rgba(225, 223, 217, 0.78) 0%,
+    rgba(236, 234, 229, 0.72) 48%,
+    rgba(223, 220, 214, 0.82) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 14px 30px -14px rgba(34, 32, 28, 0.15),
+    inset 0 -10px 22px -16px rgba(34, 32, 28, 0.1),
+    inset 0 1px 0 rgba(34, 32, 28, 0.05),
+    0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Low-Saturation Warm Charcoal 3D Active Pill (Zero Eye Strain) */
+.spatial-pill-active {
+  background: linear-gradient(180deg, #43454a 0%, #2e3034 100%);
+  color: #f9f8f5;
+  border-color: #2e3034;
+  box-shadow:
+    0 8px 18px -8px rgba(34, 32, 28, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.spatial-pill-idle {
+  background: linear-gradient(180deg, rgba(255, 255, 253, 0.92), rgba(246, 244, 240, 0.86));
+  color: #4b4d52;
+  border-color: rgba(208, 204, 196, 0.72);
+  box-shadow:
+    0 3px 8px -4px rgba(34, 32, 28, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.spatial-pill-idle:hover {
+  background: #fdfcfa;
+  color: #222427;
+  border-color: rgba(168, 163, 154, 0.85);
+  transform: translateY(-1px);
+  box-shadow:
+    0 7px 14px -6px rgba(34, 32, 28, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.bg-canvas-dots {
+  background-color: #f7f6f2;
+  background-image: radial-gradient(#dbd8d0 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Subtle architectural floor grid in warm muted stone */
+.bg-perspective-floor {
+  background-image:
+    linear-gradient(to right, rgba(96, 92, 84, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(96, 92, 84, 0.12) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(520px) rotateX(68deg);
+  transform-origin: center top;
+  mask-image: radial-gradient(ellipse 85% 82% at 50% 10%, #000 16%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 82% at 50% 10%, #000 16%, transparent 80%);
+}
+
+/* Multi-column full-width masonry layout (4 columns on desktop >=1280px) */
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1.15rem;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+
+@media (min-width: 1280px) {
+  .masonry-grid {
+    column-count: 4;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.15rem;
+}
+
+/* =========================================================
+ * Dynamic Spatial Entrance & Ambient Motion Keyframes
+ * ========================================================= */
+@keyframes spatial-fade-up {
+  0% {
+    opacity: 0;
+    transform: perspective(1100px) translate3d(0, 26px, -36px) rotateX(4.5deg) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1100px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+.animate-spatial-in {
+  animation: spatial-fade-up 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modal-3d-pop {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 18px, -44px) rotateX(3.5deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+.animate-modal-3d {
+  animation: modal-3d-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aurora-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+.animate-aurora-slow {
+  animation: aurora-float-slow 14s ease-in-out infinite;
+}
+
+.animate-aurora-slower {
+  animation: aurora-float-slow 18s ease-in-out infinite reverse;
+}
+
+/* =========================================================
+ * 3D Interactive Sculptural Tilt Figure Card (60fps GPU)
+ * ========================================================= */
+.card-3d-stage {
+  perspective: 1150px;
+}
+
+.card-3d-reveal {
+  opacity: 0;
+  transform: perspective(1150px) translate3d(0, 32px, -30px) rotateX(6deg) scale(0.96);
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(246, 248, 252, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 16px 34px -20px rgba(15, 23, 42, 0.2),
+    0 4px 10px -4px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -2px 0 rgba(100, 116, 139, 0.11);
+  transition:
+    opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    border-color 0.25s ease;
+  will-change: transform, opacity;
+}
+
+.card-3d-reveal.is-visible {
+  opacity: 1;
+  transform: perspective(1150px)
+    rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg))
+    translate3d(0, var(--ty, 0px), var(--tz, 0px))
+    scale(var(--sc, 1));
+}
+
+.card-3d-reveal.is-tilting {
+  transition:
+    transform 0.08s linear,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.card-3d-glare {
+  background: radial-gradient(
+    420px circle at var(--gx, 50%) var(--gy, 50%),
+    rgba(255, 255, 255, 0.52),
+    rgba(255, 255, 255, 0.12) 38%,
+    transparent 70%
+  );
+  opacity: var(--glare, 0);
+  transition: opacity 0.25s ease;
+}
+
+/* =========================================================
+ * Dual-Track 3D Ribbon Marquee Keyframes
+ * ========================================================= */
+@keyframes scifig-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes scifig-marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-scifig-marquee {
+  display: flex;
+  width: max-content;
+  animation: scifig-marquee 78s linear infinite;
+  will-change: transform;
+}
+
+.animate-scifig-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: scifig-marquee-reverse 88s linear infinite;
+  will-change: transform;
+}
+
+.marquee-paused {
+  animation-play-state: paused !important;
+}
+
+.marquee-edge-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    #000 56px,
+    #000 calc(100% - 56px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    #000 56px,
+    #000 calc(100% - 56px),
+    transparent 100%
+  );
+}
+
+/* Respect accessibility reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .animate-spatial-in,
+  .animate-modal-3d,
+  .animate-aurora-slow,
+  .animate-aurora-slower,
+  .animate-scifig-marquee,
+  .animate-scifig-marquee-reverse {
+    animation: none !important;
+  }
+
+  .card-3d-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease !important;
+  }
+}

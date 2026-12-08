@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Next.js & TypeScript build outputs
+web/.next/
+web/out/
+web/build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment secrets (NEVER commit real API keys)
+.env
+.env.*
+!.env.example
+web/.env
+web/.env.*
+!web/.env.example
+pipeline/.env
+pipeline/.env.*
+!pipeline/.env.example
+
+# Local runtime exports, release archives & pipeline caches
+exports/
+dist/
+scifig-seed-images.zip
+pipeline/.cache/
+pipeline/output/
+*.tar.gz
+*.log
+.DS_Store
+Thumbs.db
+
+# Large local seed image folders (~568 MB, 6500+ files)
+# Distribute via GitHub Releases (dist/scifig-seed-images.zip) and restore via setup.ps1
+web/public/seed/curated_v2/
+web/public/seed/curated_v3/
+web/public/seed/images/
+web/public/seed/journals/
+web/public/seed/topconf/

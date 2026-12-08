@@ -1,0 +1,19 @@
+# Core image, vision grounding & PDF extraction
+Pillow>=10.2.0
+numpy>=1.26.0
+PyMuPDF>=1.24.0
+httpx>=0.27.0
+python-dotenv>=1.0.1
+
+# Editable scientific figure export (scientific-illustrator PPTX & Visiomaster)
+python-pptx>=1.0.0
+lxml>=5.0.0
+
+# Windows COM automation for Microsoft Visio (.vsdx/.svg/.png) & PowerPoint visual review
+pywin32>=306; sys_platform == "win32"
+
+# Cloud object storage (Cloudflare R2 / Aliyun OSS / Tencent COS)
+boto3>=1.34.0
+
+# Optional high-precision PDF layout detector (recommended for complex multi-column PDFs)
+# pip install doclayout-yolo huggingface_hub
